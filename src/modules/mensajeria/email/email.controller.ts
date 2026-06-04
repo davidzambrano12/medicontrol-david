@@ -25,7 +25,8 @@ export class EmailController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Enviar correo de prueba',
-    description: 'Endpoint para testing - envía un correo de prueba a una dirección',
+    description:
+      'Endpoint para testing - envía un correo de prueba a una dirección',
   })
   @ApiResponse({
     status: 200,
@@ -52,9 +53,7 @@ export class EmailController {
         message: `Correo enviado exitosamente a ${sendEmailDto.to}`,
       };
     } catch (error) {
-      this.logger.error(
-        `Error al enviar correo de prueba: ${error}`,
-      );
+      this.logger.error(`Error al enviar correo de prueba: ${error}`);
       return {
         success: false,
         message: `Error al enviar correo: ${error}`,
@@ -71,7 +70,8 @@ export class EmailController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Enviar confirmación de cita',
-    description: 'Endpoint para testing - envía email de confirmación para una cita existente',
+    description:
+      'Endpoint para testing - envía email de confirmación para una cita existente',
   })
   @ApiResponse({
     status: 200,
@@ -95,9 +95,7 @@ export class EmailController {
         message: `Confirmación enviada para la cita ID: ${body.citaId}`,
       };
     } catch (error) {
-      this.logger.error(
-        `Error al enviar confirmación: ${error}`,
-      );
+      this.logger.error(`Error al enviar confirmación: ${error}`);
       return {
         success: false,
         message: `Error al enviar confirmación: ${error}`,
@@ -114,7 +112,8 @@ export class EmailController {
   @HttpCode(HttpStatus.OK)
   @ApiOperation({
     summary: 'Enviar recordatorio de cita',
-    description: 'Endpoint para testing - envía email de recordatorio para una cita existente',
+    description:
+      'Endpoint para testing - envía email de recordatorio para una cita existente',
   })
   @ApiResponse({
     status: 200,
@@ -138,9 +137,7 @@ export class EmailController {
         message: `Recordatorio enviado para la cita ID: ${body.citaId}`,
       };
     } catch (error) {
-      this.logger.error(
-        `Error al enviar recordatorio: ${error}`,
-      );
+      this.logger.error(`Error al enviar recordatorio: ${error}`);
       return {
         success: false,
         message: `Error al enviar recordatorio: ${error}`,

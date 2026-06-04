@@ -10,7 +10,12 @@ import {
   Req,
   ParseIntPipe,
 } from '@nestjs/common';
-import { ApiTags, ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+} from '@nestjs/swagger';
 import type { Request } from 'express';
 import { Role } from 'src/common/enum/roles.enum';
 import { Roles } from 'src/modules/auth/decorator/roles.decorator';
@@ -36,8 +41,14 @@ export class CitasController {
     description: 'Cita creada exitosamente',
     type: Cita,
   })
-  @ApiResponse({ status: 400, description: 'Médico no disponible en ese horario' })
-  @ApiResponse({ status: 403, description: 'Solo los pacientes pueden crear citas' })
+  @ApiResponse({
+    status: 400,
+    description: 'Médico no disponible en ese horario',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'Solo los pacientes pueden crear citas',
+  })
   async create(
     @Body() createCitaDto: CreateCitaDto,
     @Req() req: Request,
@@ -75,13 +86,18 @@ export class CitasController {
   @Patch(':id/estado')
   @UseGuards(AuthGuard, RolesGuard)
   @Roles(Role.MEDICO)
-  @ApiOperation({ summary: 'Actualizar estado de la cita (solo médico asignado)' })
+  @ApiOperation({
+    summary: 'Actualizar estado de la cita (solo médico asignado)',
+  })
   @ApiResponse({
     status: 200,
     description: 'Estado actualizado',
     type: Cita,
   })
-  @ApiResponse({ status: 403, description: 'Solo el médico asignado puede completar' })
+  @ApiResponse({
+    status: 403,
+    description: 'Solo el médico asignado puede completar',
+  })
   @ApiResponse({ status: 404, description: 'Cita no encontrada' })
   async update(
     @Param('id', ParseIntPipe) id: number,

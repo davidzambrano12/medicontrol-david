@@ -8,7 +8,12 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../auth/guard/auth/auth.guard';
-import { ApiTags, ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import {
+  ApiTags,
+  ApiBearerAuth,
+  ApiOperation,
+  ApiResponse,
+} from '@nestjs/swagger';
 import { MedicosService } from './medicos.service';
 import { CreateMedicoDto } from './dto/create-medico.dto';
 import { RolesGuard } from '../auth/guard/rol/rol.guard';
@@ -27,7 +32,10 @@ export class MedicosController {
   @ApiOperation({ summary: 'Registrar médico (solo ADMIN)' })
   @ApiResponse({ status: 201, description: 'Médico creado exitosamente' })
   @ApiResponse({ status: 403, description: 'El usuario no tiene rol MEDICO' })
-  @ApiResponse({ status: 409, description: 'El usuario ya tiene perfil de médico' })
+  @ApiResponse({
+    status: 409,
+    description: 'El usuario ya tiene perfil de médico',
+  })
   crearMedico(@Body() dto: CreateMedicoDto) {
     return this.medicosService.crearMedico(dto);
   }

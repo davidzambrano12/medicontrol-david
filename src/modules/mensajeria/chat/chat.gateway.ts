@@ -41,12 +41,11 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     const { citaId } = payload;
     const user = client.data.user as { id: number; role: string };
 
-    // Validar acceso (los admins pueden entrar a cualquier sala si se desea, 
+    // Validar acceso (los admins pueden entrar a cualquier sala si se desea,
     // pero el service proveido solo valida medico/paciente)
-    const tieneAcceso = user.role === 'admin' || await this.chatService.validarAccesoSala(
-      citaId,
-      user.id,
-    );
+    const tieneAcceso =
+      user.role === 'admin' ||
+      (await this.chatService.validarAccesoSala(citaId, user.id));
 
     if (!tieneAcceso) {
       client.emit('error', { message: 'No tienes acceso a esta sala' });
@@ -59,7 +58,7 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     // Enviar historial
     const historial = await this.chatService.obtenerHistorial(salaId);
     client.emit('history', historial);
-    
+
     console.log(`Usuario ${user.id} unido a sala ${salaId}`);
   }
 
@@ -73,13 +72,14 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
     const salaId = `cita-${citaId}`;
 
     // Validar acceso antes de guardar
-    const tieneAcceso = user.role === 'admin' || await this.chatService.validarAccesoSala(
-      citaId,
-      user.id,
-    );
+    const tieneAcceso =
+      user.role === 'admin' ||
+      (await this.chatService.validarAccesoSala(citaId, user.id));
 
     if (!tieneAcceso) {
-      client.emit('error', { message: 'No tienes permiso para enviar mensajes en esta sala' });
+      client.emit('error', {
+        message: 'No tienes permiso para enviar mensajes en esta sala',
+      });
       return;
     }
 

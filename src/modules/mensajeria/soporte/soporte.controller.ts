@@ -94,12 +94,12 @@ export class SoporteController {
   @ApiOperation({ summary: 'Reabrir ticket resuelto (dueño del ticket)' })
   @ApiParam({ name: 'id', type: Number })
   @ApiResponse({ status: 200, description: 'Ticket reabierto' })
-  @ApiResponse({ status: 403, description: 'Sin permisos o ticket no resuelto' })
+  @ApiResponse({
+    status: 403,
+    description: 'Sin permisos o ticket no resuelto',
+  })
   @ApiResponse({ status: 404, description: 'Ticket no encontrado' })
-  reabrirTicket(
-    @Param('id', ParseIntPipe) id: number,
-    @Req() req: Request,
-  ) {
+  reabrirTicket(@Param('id', ParseIntPipe) id: number, @Req() req: Request) {
     const user = req['user'] as { id: number; role: Role };
     return this.soporteService.reabrirTicket(id, user.id);
   }

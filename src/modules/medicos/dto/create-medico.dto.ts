@@ -1,4 +1,10 @@
-import { IsNotEmpty, IsString, IsOptional, IsInt, Length } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsString,
+  IsOptional,
+  IsInt,
+  Length,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateMedicoDto {

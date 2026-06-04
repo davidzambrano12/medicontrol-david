@@ -40,7 +40,10 @@ export class CreatePacienteDto {
     description: 'Fecha de nacimiento del paciente (YYYY-MM-DD)',
     example: '1990-05-15',
   })
-  @IsDateString({}, { message: 'La fecha de nacimiento debe tener formato YYYY-MM-DD' })
+  @IsDateString(
+    {},
+    { message: 'La fecha de nacimiento debe tener formato YYYY-MM-DD' },
+  )
   @IsNotEmpty({ message: 'La fecha de nacimiento es obligatoria' })
   fechaNacimiento: string;
 
@@ -60,7 +63,9 @@ export class CreatePacienteDto {
   @IsString()
   @IsNotEmpty({ message: 'El teléfono de contacto es obligatorio' })
   @Length(7, 20, { message: 'El teléfono debe tener entre 7 y 20 caracteres' })
-  @Matches(/^[0-9+\-\s()]+$/, { message: 'El teléfono solo puede contener dígitos y caracteres +, -, (, )' })
+  @Matches(/^[0-9+\-\s()]+$/, {
+    message: 'El teléfono solo puede contener dígitos y caracteres +, -, (, )',
+  })
   telefonoContacto: string;
 
   @ApiProperty({
@@ -69,7 +74,9 @@ export class CreatePacienteDto {
   })
   @IsString()
   @IsNotEmpty({ message: 'La dirección es obligatoria' })
-  @Length(5, 255, { message: 'La dirección debe tener entre 5 y 255 caracteres' })
+  @Length(5, 255, {
+    message: 'La dirección debe tener entre 5 y 255 caracteres',
+  })
   direccion: string;
 
   @ApiPropertyOptional({
@@ -78,7 +85,10 @@ export class CreatePacienteDto {
     example: TipoSangre.O_POSITIVO,
   })
   @IsOptional()
-  @IsEnum(TipoSangre, { message: 'Tipo de sangre inválido. Valores: A+, A-, B+, B-, AB+, AB-, O+, O-' })
+  @IsEnum(TipoSangre, {
+    message:
+      'Tipo de sangre inválido. Valores: A+, A-, B+, B-, AB+, AB-, O+, O-',
+  })
   tipoSangre?: TipoSangre;
 
   @ApiPropertyOptional({
@@ -87,7 +97,9 @@ export class CreatePacienteDto {
   })
   @IsOptional()
   @IsString()
-  @Length(0, 1000, { message: 'Las alergias no pueden exceder 1000 caracteres' })
+  @Length(0, 1000, {
+    message: 'Las alergias no pueden exceder 1000 caracteres',
+  })
   alergias?: string;
 
   @ApiPropertyOptional({
@@ -96,7 +108,9 @@ export class CreatePacienteDto {
   })
   @IsOptional()
   @IsString()
-  @Length(0, 1000, { message: 'Las enfermedades crónicas no pueden exceder 1000 caracteres' })
+  @Length(0, 1000, {
+    message: 'Las enfermedades crónicas no pueden exceder 1000 caracteres',
+  })
   enfermedadesCronicas?: string;
 
   @ApiPropertyOptional({
@@ -105,7 +119,9 @@ export class CreatePacienteDto {
   })
   @IsOptional()
   @IsString()
-  @Length(2, 150, { message: 'El nombre del contacto debe tener entre 2 y 150 caracteres' })
+  @Length(2, 150, {
+    message: 'El nombre del contacto debe tener entre 2 y 150 caracteres',
+  })
   contactoEmergenciaNombre?: string;
 
   @ApiPropertyOptional({
@@ -114,7 +130,11 @@ export class CreatePacienteDto {
   })
   @IsOptional()
   @IsString()
-  @Length(7, 20, { message: 'El teléfono de emergencia debe tener entre 7 y 20 caracteres' })
-  @Matches(/^[0-9+\-\s()]+$/, { message: 'El teléfono solo puede contener dígitos y caracteres +, -, (, )' })
+  @Length(7, 20, {
+    message: 'El teléfono de emergencia debe tener entre 7 y 20 caracteres',
+  })
+  @Matches(/^[0-9+\-\s()]+$/, {
+    message: 'El teléfono solo puede contener dígitos y caracteres +, -, (, )',
+  })
   contactoEmergenciaTelefono?: string;
 }

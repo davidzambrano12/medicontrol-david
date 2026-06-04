@@ -14,9 +14,7 @@ import { User } from '../users/entities/user.entity';
  *   puedan validar la existencia de pacientes sin importar el módulo completo.
  */
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Paciente, User]),
-  ],
+  imports: [TypeOrmModule.forFeature([Paciente, User])],
   controllers: [PacientesController],
   providers: [PacientesService],
   exports: [PacientesService],

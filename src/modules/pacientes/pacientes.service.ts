@@ -45,7 +45,7 @@ export class PacientesService {
     if (usuario.role !== Role.PACIENTE) {
       throw new ForbiddenException(
         `El usuario con ID ${usuarioId} no tiene el rol PACIENTE. ` +
-        `Rol actual: ${usuario.role}. Solo usuarios con rol PACIENTE pueden registrarse como pacientes.`,
+          `Rol actual: ${usuario.role}. Solo usuarios con rol PACIENTE pueden registrarse como pacientes.`,
       );
     }
 
@@ -147,7 +147,10 @@ export class PacientesService {
    * Actualiza los datos de un paciente.
    * Valida existencia y aplica solo los campos enviados.
    */
-  async update(id: number, updatePacienteDto: UpdatePacienteDto): Promise<Paciente> {
+  async update(
+    id: number,
+    updatePacienteDto: UpdatePacienteDto,
+  ): Promise<Paciente> {
     const paciente = await this.findOne(id);
 
     // Aplicar cambios parciales
@@ -168,7 +171,9 @@ export class PacientesService {
     const paciente = await this.findOne(id);
 
     if (!paciente.activo) {
-      throw new BadRequestException(`El paciente con ID ${id} ya está inactivo`);
+      throw new BadRequestException(
+        `El paciente con ID ${id} ya está inactivo`,
+      );
     }
 
     await this.pacienteRepository.update(id, { activo: false });
@@ -211,7 +216,9 @@ export class PacientesService {
     inactivos: number;
   }> {
     const total = await this.pacienteRepository.count();
-    const activos = await this.pacienteRepository.count({ where: { activo: true } });
+    const activos = await this.pacienteRepository.count({
+      where: { activo: true },
+    });
 
     return {
       total,

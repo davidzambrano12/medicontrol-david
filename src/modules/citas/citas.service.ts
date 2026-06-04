@@ -37,12 +37,13 @@ export class CitasService {
    * Restricción: Solo usuarios con role PACIENTE pueden crear citas
    * Validación: El médico no puede tener otra cita con la misma fecha, hora y estado 'programada'
    */
-  async create(createCitaDto: CreateCitaDto, user: AuthUserPayload): Promise<Cita> {
+  async create(
+    createCitaDto: CreateCitaDto,
+    user: AuthUserPayload,
+  ): Promise<Cita> {
     // Restricción: Solo PACIENTE puede crear citas
     if (user.role !== Role.PACIENTE) {
-      throw new ForbiddenException(
-        'Solo los pacientes pueden crear citas',
-      );
+      throw new ForbiddenException('Solo los pacientes pueden crear citas');
     }
 
     //Validar que el paciente exista (aunque debería existir porque el usuario es paciente)
@@ -50,9 +51,9 @@ export class CitasService {
       where: { usuario: { id: user.id } },
     });
 
-      if (!paciente) {
-        throw new NotFoundException('El paciente no existe');
-      }
+    if (!paciente) {
+      throw new NotFoundException('El paciente no existe');
+    }
 
     // Validar que el médico exista
     const medico = await this.medicoRepository.findOne({
@@ -214,7 +215,9 @@ export class CitasService {
     // Validar permisos: Solo el paciente dueño o un admin pueden cancelar
     const esAdmin = user.role === Role.ADMIN;
     // En tu service
-    const esPacienteDueño = user.role === Role.PACIENTE && Number(cita.paciente.id) === Number(user.id);
+    const esPacienteDueño =
+      user.role === Role.PACIENTE &&
+      Number(cita.paciente.id) === Number(user.id);
 
     if (!esAdmin && !esPacienteDueño) {
       throw new ForbiddenException(

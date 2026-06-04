@@ -7,8 +7,10 @@ import { PassportModule } from '@nestjs/passport';
 import { JwtStrategy } from './strategies/jwt.strategy';
 
 @Module({
-  imports: [UsersModule, AppJwtModule, 
-    PassportModule.register({ defaultStrategy: 'jwt' })
+  imports: [
+    UsersModule,
+    AppJwtModule,
+    PassportModule.register({ defaultStrategy: 'jwt' }),
   ],
   controllers: [AuthController],
   providers: [AuthService, JwtStrategy],

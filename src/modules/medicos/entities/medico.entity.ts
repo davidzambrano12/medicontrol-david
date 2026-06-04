@@ -9,7 +9,6 @@ import {
 import { User } from '../../users/entities/user.entity';
 import { Cita } from '../../citas/entities/cita.entity';
 
-
 @Entity('medicos')
 export class Medico {
   @PrimaryGeneratedColumn()

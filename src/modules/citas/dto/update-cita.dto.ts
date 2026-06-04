@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum } from 'class-validator';
-import { CitaStatus } from 'src/common/enum/CitaStatus.enum'; 
- 
+import { CitaStatus } from 'src/common/enum/CitaStatus.enum';
+
 export class UpdateCitaStatusDto {
   @ApiProperty({
     enum: CitaStatus,
@@ -14,4 +14,3 @@ export class UpdateCitaStatusDto {
   })
   estado!: CitaStatus;
 }
- 

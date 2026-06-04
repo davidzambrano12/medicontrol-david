@@ -27,7 +27,10 @@ export class SoporteService {
   ) {}
 
   // ─── Crear ticket (PACIENTE o MEDICO) ────────────────────────────────────
-  async crearTicket(dto: CreateTicketDto, usuarioId: number): Promise<TicketResponseDto> {
+  async crearTicket(
+    dto: CreateTicketDto,
+    usuarioId: number,
+  ): Promise<TicketResponseDto> {
     const ticket = await this.crearTicketEntity(dto, usuarioId);
     return SoporteMapper.toTicketDto(ticket);
   }

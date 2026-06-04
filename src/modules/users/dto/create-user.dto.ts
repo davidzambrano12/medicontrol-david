@@ -1,9 +1,14 @@
-import { IsEmail, IsEnum, IsOptional, IsString, MinLength } from 'class-validator';
+import {
+  IsEmail,
+  IsEnum,
+  IsOptional,
+  IsString,
+  MinLength,
+} from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Role } from 'src/common/enum/roles.enum';
 
 export class CreateUserDto {
-
   @ApiProperty({ example: 'Carlos' })
   @IsString()
   primerNombre!: string;

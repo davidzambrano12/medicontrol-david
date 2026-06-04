@@ -7,10 +7,7 @@ import { Cita } from 'src/modules/citas/entities/cita.entity';
 import { AppJwtModule } from 'src/modules/app-jwt/app-jwt.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([Mensaje, Cita]),
-    AppJwtModule,
-  ],
+  imports: [TypeOrmModule.forFeature([Mensaje, Cita]), AppJwtModule],
   providers: [ChatGateway, ChatService],
   exports: [ChatService],
 })

@@ -52,10 +52,18 @@ export class PacientesController {
     type: Paciente,
   })
   @ApiResponse({ status: 400, description: 'Datos de entrada inválidos' })
-  @ApiResponse({ status: 403, description: 'El usuario no tiene rol PACIENTE o sin permisos' })
+  @ApiResponse({
+    status: 403,
+    description: 'El usuario no tiene rol PACIENTE o sin permisos',
+  })
   @ApiResponse({ status: 404, description: 'Usuario no encontrado' })
-  @ApiResponse({ status: 409, description: 'Ya existe un perfil de paciente para este usuario' })
-  async create(@Body() createPacienteDto: CreatePacienteDto): Promise<Paciente> {
+  @ApiResponse({
+    status: 409,
+    description: 'Ya existe un perfil de paciente para este usuario',
+  })
+  async create(
+    @Body() createPacienteDto: CreatePacienteDto,
+  ): Promise<Paciente> {
     return this.pacientesService.create(createPacienteDto);
   }
 
@@ -135,7 +143,10 @@ export class PacientesController {
     description: 'Paciente encontrado con sus relaciones',
     type: Paciente,
   })
-  @ApiResponse({ status: 403, description: 'Sin permisos para acceder a este paciente' })
+  @ApiResponse({
+    status: 403,
+    description: 'Sin permisos para acceder a este paciente',
+  })
   @ApiResponse({ status: 404, description: 'Paciente no encontrado' })
   async findOne(
     @Param('id', ParseIntPipe) id: number,
@@ -161,14 +172,21 @@ export class PacientesController {
       'Actualiza parcialmente el perfil de un paciente. ' +
       'ADMIN puede actualizar cualquier paciente; PACIENTE solo el suyo propio.',
   })
-  @ApiParam({ name: 'id', description: 'ID del paciente a actualizar', type: Number })
+  @ApiParam({
+    name: 'id',
+    description: 'ID del paciente a actualizar',
+    type: Number,
+  })
   @ApiResponse({
     status: 200,
     description: 'Paciente actualizado exitosamente',
     type: Paciente,
   })
   @ApiResponse({ status: 400, description: 'Datos de entrada inválidos' })
-  @ApiResponse({ status: 403, description: 'Sin permisos para modificar este paciente' })
+  @ApiResponse({
+    status: 403,
+    description: 'Sin permisos para modificar este paciente',
+  })
   @ApiResponse({ status: 404, description: 'Paciente no encontrado' })
   async update(
     @Param('id', ParseIntPipe) id: number,
@@ -195,11 +213,17 @@ export class PacientesController {
       'Desactiva el perfil del paciente sin eliminarlo físicamente, ' +
       'preservando el historial de citas. Solo ADMIN.',
   })
-  @ApiParam({ name: 'id', description: 'ID del paciente a desactivar', type: Number })
+  @ApiParam({
+    name: 'id',
+    description: 'ID del paciente a desactivar',
+    type: Number,
+  })
   @ApiResponse({
     status: 200,
     description: 'Paciente desactivado exitosamente',
-    schema: { example: { mensaje: 'Paciente con ID 3 desactivado correctamente' } },
+    schema: {
+      example: { mensaje: 'Paciente con ID 3 desactivado correctamente' },
+    },
   })
   @ApiResponse({ status: 400, description: 'El paciente ya estaba inactivo' })
   @ApiResponse({ status: 404, description: 'Paciente no encontrado' })

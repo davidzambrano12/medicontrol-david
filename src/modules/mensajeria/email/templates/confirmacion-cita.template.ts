@@ -12,12 +12,15 @@ export class ConfirmacionCitaTemplate {
       : 'Médico';
 
     const especialidad = cita.medico?.especialidad || 'Medicina General';
-    const fecha = new Date(`${cita.fecha}T00:00:00`).toLocaleDateString('es-ES', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
+    const fecha = new Date(`${cita.fecha}T00:00:00`).toLocaleDateString(
+      'es-ES',
+      {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      },
+    );
     const hora = cita.hora;
 
     return `

@@ -32,18 +32,15 @@ export class EmailService {
    */
   private initializeTransporter(): void {
     const mailHost =
-      this.configService.get<string>('MAIL_HOST') ||
-      'smtp.gmail.com';
+      this.configService.get<string>('MAIL_HOST') || 'smtp.gmail.com';
 
     const mailPort = Number(
       this.configService.get<string>('MAIL_PORT') || '587',
     );
 
-    const mailUser =
-      this.configService.get<string>('MAIL_USER');
+    const mailUser = this.configService.get<string>('MAIL_USER');
 
-    const mailPass =
-      this.configService.get<string>('MAIL_PASS');
+    const mailPass = this.configService.get<string>('MAIL_PASS');
 
     this.transporter = nodemailer.createTransport({
       host: mailHost,
@@ -67,31 +64,22 @@ export class EmailService {
      */
     this.transporter.verify((error, success) => {
       if (error) {
-        this.logger.error(
-          `Error conexión SMTP: ${error.message}`,
-        );
+        this.logger.error(`Error conexión SMTP: ${error.message}`);
       } else {
-        this.logger.log(
-          'Servidor SMTP listo para enviar correos',
-        );
+        this.logger.log('Servidor SMTP listo para enviar correos');
       }
     });
 
-    this.logger.log(
-      'Nodemailer transporter inicializado correctamente',
-    );
+    this.logger.log('Nodemailer transporter inicializado correctamente');
   }
 
   /**
    * Método genérico para enviar correos
    */
-  async enviarCorreo(
-    sendEmailDto: SendEmailDto,
-  ): Promise<void> {
+  async enviarCorreo(sendEmailDto: SendEmailDto): Promise<void> {
     try {
       const mailFrom =
-        sendEmailDto.from ||
-        this.configService.get<string>('MAIL_FROM');
+        sendEmailDto.from || this.configService.get<string>('MAIL_FROM');
 
       const mailOptions = {
         from: mailFrom,
@@ -101,12 +89,9 @@ export class EmailService {
         text: sendEmailDto.text || '',
       };
 
-      const info =
-        await this.transporter.sendMail(mailOptions);
+      const info = await this.transporter.sendMail(mailOptions);
 
-      this.logger.log(
-        `Email enviado correctamente: ${info.messageId}`,
-      );
+      this.logger.log(`Email enviado correctamente: ${info.messageId}`);
     } catch (error) {
       this.logger.error(
         `Error al enviar email a ${sendEmailDto.to}: ${error}`,
@@ -120,30 +105,19 @@ export class EmailService {
   /**
    * Enviar confirmación de cita
    */
-  async enviarConfirmacionCita(
-    cita: Cita,
-  ): Promise<void> {
+  async enviarConfirmacionCita(cita: Cita): Promise<void> {
     try {
-      const citaCompleta =
-        await this.citaRepository.findOne({
-          where: { id: cita.id },
+      const citaCompleta = await this.citaRepository.findOne({
+        where: { id: cita.id },
 
-          relations: [
-            'paciente',
-            'paciente.usuario',
-            'medico',
-            'medico.usuario',
-          ],
-        });
+        relations: ['paciente', 'paciente.usuario', 'medico', 'medico.usuario'],
+      });
 
       if (!citaCompleta) {
-        throw new Error(
-          'Cita no encontrada para enviar confirmación',
-        );
+        throw new Error('Cita no encontrada para enviar confirmación');
       }
 
-      const emailPaciente =
-        citaCompleta.paciente?.usuario?.email;
+      const emailPaciente = citaCompleta.paciente?.usuario?.email;
 
       if (!emailPaciente) {
         this.logger.warn(
@@ -153,28 +127,19 @@ export class EmailService {
         return;
       }
 
-      const htmlTemplate =
-        ConfirmacionCitaTemplate.generate(
-          citaCompleta,
-        );
+      const htmlTemplate = ConfirmacionCitaTemplate.generate(citaCompleta);
 
       await this.enviarCorreo({
         to: emailPaciente,
 
-        subject:
-          'Confirmación de tu Cita Médica - MediControl',
+        subject: 'Confirmación de tu Cita Médica - MediControl',
 
         html: htmlTemplate,
       });
 
-      this.logger.log(
-        `Confirmación enviada a ${emailPaciente}`,
-      );
+      this.logger.log(`Confirmación enviada a ${emailPaciente}`);
     } catch (error) {
-      this.logger.error(
-        `Error enviando confirmación: ${error}`,
-        error,
-      );
+      this.logger.error(`Error enviando confirmación: ${error}`, error);
 
       throw error;
     }
@@ -183,30 +148,19 @@ export class EmailService {
   /**
    * Enviar recordatorio de cita
    */
-  async enviarRecordatorioCita(
-    cita: Cita,
-  ): Promise<void> {
+  async enviarRecordatorioCita(cita: Cita): Promise<void> {
     try {
-      const citaCompleta =
-        await this.citaRepository.findOne({
-          where: { id: cita.id },
+      const citaCompleta = await this.citaRepository.findOne({
+        where: { id: cita.id },
 
-          relations: [
-            'paciente',
-            'paciente.usuario',
-            'medico',
-            'medico.usuario',
-          ],
-        });
+        relations: ['paciente', 'paciente.usuario', 'medico', 'medico.usuario'],
+      });
 
       if (!citaCompleta) {
-        throw new Error(
-          'Cita no encontrada para enviar recordatorio',
-        );
+        throw new Error('Cita no encontrada para enviar recordatorio');
       }
 
-      const emailPaciente =
-        citaCompleta.paciente?.usuario?.email;
+      const emailPaciente = citaCompleta.paciente?.usuario?.email;
 
       if (!emailPaciente) {
         this.logger.warn(
@@ -222,35 +176,26 @@ export class EmailService {
 
       const ahora = new Date();
 
-      const msRestantes =
-        fechaHoraCita.getTime() - ahora.getTime();
+      const msRestantes = fechaHoraCita.getTime() - ahora.getTime();
 
-      const horasRestantes =
-        msRestantes / (1000 * 60 * 60);
+      const horasRestantes = msRestantes / (1000 * 60 * 60);
 
-      const htmlTemplate =
-        RecordatorioCitaTemplate.generate(
-          citaCompleta,
-          horasRestantes,
-        );
+      const htmlTemplate = RecordatorioCitaTemplate.generate(
+        citaCompleta,
+        horasRestantes,
+      );
 
       await this.enviarCorreo({
         to: emailPaciente,
 
-        subject:
-          '🔔 Recordatorio de Cita Médica - MediControl',
+        subject: '🔔 Recordatorio de Cita Médica - MediControl',
 
         html: htmlTemplate,
       });
 
-      this.logger.log(
-        `Recordatorio enviado a ${emailPaciente}`,
-      );
+      this.logger.log(`Recordatorio enviado a ${emailPaciente}`);
     } catch (error) {
-      this.logger.error(
-        `Error enviando recordatorio: ${error}`,
-        error,
-      );
+      this.logger.error(`Error enviando recordatorio: ${error}`, error);
 
       throw error;
     }
@@ -262,103 +207,62 @@ export class EmailService {
   @Cron(process.env.EMAIL_REMINDER_CRON || CronExpression.EVERY_HOUR)
   async verificarYEnviarRecordatorios(): Promise<void> {
     try {
-      this.logger.log(
-        'Verificando citas próximas...',
-      );
+      this.logger.log('Verificando citas próximas...');
 
       const ahora = new Date();
 
-      const manana = new Date(
-        ahora.getTime() + 24 * 60 * 60 * 1000,
-      );
+      const manana = new Date(ahora.getTime() + 24 * 60 * 60 * 1000);
 
-      const fechaActual =
-        ahora.toISOString().split('T')[0];
+      const fechaActual = ahora.toISOString().split('T')[0];
 
-      const fechaManana =
-        manana.toISOString().split('T')[0];
+      const fechaManana = manana.toISOString().split('T')[0];
 
-      const citasProximas =
-        await this.citaRepository
-          .createQueryBuilder('cita')
+      const citasProximas = await this.citaRepository
+        .createQueryBuilder('cita')
 
-          .leftJoinAndSelect(
-            'cita.paciente',
-            'paciente',
-          )
+        .leftJoinAndSelect('cita.paciente', 'paciente')
 
-          .leftJoinAndSelect(
-            'paciente.usuario',
-            'usuario',
-          )
+        .leftJoinAndSelect('paciente.usuario', 'usuario')
 
-          .leftJoinAndSelect(
-            'cita.medico',
-            'medico',
-          )
+        .leftJoinAndSelect('cita.medico', 'medico')
 
-          .leftJoinAndSelect(
-            'medico.usuario',
-            'medicoUsuario',
-          )
+        .leftJoinAndSelect('medico.usuario', 'medicoUsuario')
 
-          .where(
-            'cita.fecha >= :fechaActual',
-            { fechaActual },
-          )
+        .where('cita.fecha >= :fechaActual', { fechaActual })
 
-          .andWhere(
-            'cita.fecha <= :fechaManana',
-            { fechaManana },
-          )
+        .andWhere('cita.fecha <= :fechaManana', { fechaManana })
 
-          .andWhere(
-            'cita.estado = :estado',
-            { estado: 'PROGRAMADA' },
-          )
+        .andWhere('cita.estado = :estado', { estado: 'PROGRAMADA' })
 
-          .orderBy('cita.fecha', 'ASC')
+        .orderBy('cita.fecha', 'ASC')
 
-          .addOrderBy('cita.hora', 'ASC')
+        .addOrderBy('cita.hora', 'ASC')
 
-          .getMany();
+        .getMany();
 
       if (citasProximas.length === 0) {
-        this.logger.log(
-          'No hay citas próximas.',
-        );
+        this.logger.log('No hay citas próximas.');
 
         return;
       }
 
-      this.logger.log(
-        `Se encontraron ${citasProximas.length} citas próximas`,
-      );
+      this.logger.log(`Se encontraron ${citasProximas.length} citas próximas`);
 
       for (const cita of citasProximas) {
         if (!this.citasEnviadas.has(cita.id)) {
           try {
-            await this.enviarRecordatorioCita(
-              cita,
-            );
+            await this.enviarRecordatorioCita(cita);
 
             this.citasEnviadas.add(cita.id);
           } catch (error) {
-            this.logger.error(
-              `Error en cita ${cita.id}: ${error}`,
-            );
+            this.logger.error(`Error en cita ${cita.id}: ${error}`);
           }
         }
       }
 
-      this.logger.log(
-        'Proceso de recordatorios completado',
-      );
+      this.logger.log('Proceso de recordatorios completado');
     } catch (error) {
-      this.logger.error(
-        `Error en cron job: ${error}`,
-        error,
-      );
+      this.logger.error(`Error en cron job: ${error}`, error);
     }
   }
 
@@ -368,9 +272,7 @@ export class EmailService {
   limpiarCitasEnviadas(): void {
     this.citasEnviadas.clear();
 
-    this.logger.log(
-      'Registro de citas limpiado',
-    );
+    this.logger.log('Registro de citas limpiado');
   }
 
   /**

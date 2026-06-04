@@ -1,7 +1,7 @@
 import { IsNotEmpty, IsNumber } from 'class-validator';
 
 export class JoinRoomDto {
-    @IsNumber()
-    @IsNotEmpty()
-    citaId: number;
+  @IsNumber()
+  @IsNotEmpty()
+  citaId: number;
 }

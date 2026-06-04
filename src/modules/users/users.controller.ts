@@ -32,7 +32,7 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
   @Post()
-  @UseGuards(AuthGuard, RolesGuard)  
+  @UseGuards(AuthGuard, RolesGuard)
   @Roles(Role.ADMIN)
   @ApiOperation({ summary: 'Crear usuario (solo ADMIN)' })
   @ApiResponse({ status: 201, description: 'Usuario creado' })
@@ -53,7 +53,7 @@ export class UsersController {
   }
 
   @Get('me')
-  @UseGuards(AuthGuard)  
+  @UseGuards(AuthGuard)
   @ApiOperation({ summary: 'Perfil del usuario autenticado' })
   @ApiResponse({ status: 200, description: 'Perfil retornado' })
   @ApiResponse({ status: 401, description: 'No autenticado' })

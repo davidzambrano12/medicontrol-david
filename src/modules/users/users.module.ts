@@ -6,12 +6,9 @@ import { UsersService } from './users.service';
 import { AppJwtModule } from '../app-jwt/app-jwt.module';
 
 @Module({
-  imports: [
-    TypeOrmModule.forFeature([User]), 
-    AppJwtModule
-  ],
+  imports: [TypeOrmModule.forFeature([User]), AppJwtModule],
   controllers: [UsersController],
   providers: [UsersService],
-  exports: [UsersService], 
+  exports: [UsersService],
 })
 export class UsersModule {}

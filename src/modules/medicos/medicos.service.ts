@@ -77,7 +77,9 @@ export class MedicosService {
     });
 
     if (!medico) {
-      throw new NotFoundException('No existe perfil de médico para este usuario');
+      throw new NotFoundException(
+        'No existe perfil de médico para este usuario',
+      );
     }
 
     return medico;

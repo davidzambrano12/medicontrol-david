@@ -1,5 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsDateString, IsMilitaryTime, IsInt, IsPositive } from 'class-validator';
+import {
+  IsDateString,
+  IsMilitaryTime,
+  IsInt,
+  IsPositive,
+} from 'class-validator';
 
 export class CreateCitaDto {
   @ApiProperty({
@@ -13,7 +18,9 @@ export class CreateCitaDto {
     example: '09:30',
     description: 'Hora de la cita en formato HH:mm (24h)',
   })
-  @IsMilitaryTime({ message: 'La hora debe tener el formato HH:mm (ej: 09:30)' })
+  @IsMilitaryTime({
+    message: 'La hora debe tener el formato HH:mm (ej: 09:30)',
+  })
   hora!: string;
 
   @ApiProperty({

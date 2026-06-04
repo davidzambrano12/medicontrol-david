@@ -16,19 +16,19 @@ export class ChatService {
 
   // Guarda un mensaje nuevo en la BD
   async guardarMensaje(
-  salaId: string,
-  contenido: string,
-  remitenteId: number,
-  citaId: number,
-): Promise<Mensaje> {
-  const mensaje = this.mensajeRepository.create({
-    salaId,
-    contenido,
-    remitente: { id: remitenteId } as any, // TypeORM acepta esto para FK
-    cita: { id: citaId } as any,
-  });
-  return await this.mensajeRepository.save(mensaje);
-}
+    salaId: string,
+    contenido: string,
+    remitenteId: number,
+    citaId: number,
+  ): Promise<Mensaje> {
+    const mensaje = this.mensajeRepository.create({
+      salaId,
+      contenido,
+      remitente: { id: remitenteId } as any, // TypeORM acepta esto para FK
+      cita: { id: citaId } as any,
+    });
+    return await this.mensajeRepository.save(mensaje);
+  }
 
   // Trae todos los mensajes de una sala (historial)
   async obtenerHistorial(salaId: string): Promise<Mensaje[]> {
@@ -39,20 +39,17 @@ export class ChatService {
   }
 
   // Verifica que el usuario sea el paciente o el médico de esa cita
- async validarAccesoSala(
-  citaId: number,
-  userId: number,
-): Promise<boolean> {
-  const cita = await this.citaRepository.findOne({
-    where: { id: citaId },
-    relations: ['paciente', 'paciente.usuario', 'medico', 'medico.usuario'],
-  });
+  async validarAccesoSala(citaId: number, userId: number): Promise<boolean> {
+    const cita = await this.citaRepository.findOne({
+      where: { id: citaId },
+      relations: ['paciente', 'paciente.usuario', 'medico', 'medico.usuario'],
+    });
 
-  if (!cita) return false;
+    if (!cita) return false;
 
-  const esPaciente = cita.paciente?.usuario?.id === userId;
-  const esMedico   = cita.medico?.usuario?.id   === userId;
+    const esPaciente = cita.paciente?.usuario?.id === userId;
+    const esMedico = cita.medico?.usuario?.id === userId;
 
-  return esPaciente || esMedico;
-}
+    return esPaciente || esMedico;
+  }
 }
